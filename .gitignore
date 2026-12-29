@@ -20,3 +20,8 @@
 .Renviron
 .env
 proxies*
+
+# Données locales et figures produites
+donnees/
+figure/*.png
+figure/*.svg
