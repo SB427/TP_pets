@@ -6,4 +6,5 @@
 !/TP_pets_BDD.R
 !/01_stats_prenoms.py
 !/02_masquage_prenoms_version_publique.py
+!/03_renumerotation_auteurs.py
 !/05_figure_avis_par_an.py

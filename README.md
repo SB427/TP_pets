@@ -17,6 +17,7 @@ Les textes complets des avis ne sont pas diffusés ici ; ils sont accessibles su
 | `TP_pets_BDD.R` | Collecte des avis et constitution de la base complète |
 | `01_stats_prenoms.py` | Repérage des prénoms : compte, pour chaque prénom du fichier de l'INSEE, ses occurrences avec et sans majuscule dans les textes bruts |
 | `02_masquage_prenoms_version_publique.py` | Création de la version publique : remplace les prénoms par `PRENOM` dans le texte lemmatisé, retire les colonnes `title`, `content` et `text` ainsi qu'une entrée qui n'est pas un avis |
+| `03_renumerotation_auteurs.py` | Fin de la pseudonymisation : remplace les numéros d'`ID_Auth` de la version publique, qui suivaient l'ordre alphabétique des noms affichés, par des numéros tirés au hasard |
 | `05_figure_avis_par_an.py` | Figure 2 de l'article : nombre d'avis par année |
 
 ### Étapes de `TP_pets_BDD.R`
@@ -37,9 +38,11 @@ Créer un dossier `donnees/` à côté des scripts et y placer :
 
 - `TP_pets_reviews.csv`, la version complète, accessible sur demande (scripts 01 et 02) ;
 - `prenoms-2024-nat.csv`, le [fichier des prénoms de l'INSEE](https://www.insee.fr/fr/statistiques/8894961) (scripts 01 et 02) ;
-- `TP_pets_reviews_public.csv`, à télécharger sur NAKALA ou produit par le script 02 (script 05).
+- `TP_pets_reviews_public.csv`, à télécharger sur NAKALA ou produit par le script 02 (scripts 03 et 05).
 
 Lancer ensuite les scripts dans l'ordre. Les résultats sont enregistrés dans `donnees/`.
+
+Le script 02 recrée `TP_pets_reviews_public.csv` avec les numéros d'auteurs d'origine : relancer toujours le script 03 après lui. Le tirage du script 03 n'est volontairement pas reproductible : les numéros obtenus diffèrent de ceux du fichier déposé sur NAKALA, mais les avis d'un même nom affiché gardent un identifiant commun.
 
 ## Logiciels
 
