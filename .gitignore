@@ -1,17 +1,22 @@
 # Principe : tout est ignoré, sauf les fichiers autorisés ci-dessous.
-# Pour publier un nouveau dossier de code, l'ajouter à cette liste.
+# Pour publier un nouveau fichier, l'ajouter à cette liste.
 /*
 !/.gitignore
 !/README.md
 !/LICENSE
-!/collecte_et_pretraitement/
-!/version_publique/
-!/figure/
 
-# Dans ces dossiers, seuls les scripts sont publiés (ni données, ni figures, ni sorties)
-/collecte_et_pretraitement/*
-/version_publique/*
-/figure/*
-!/collecte_et_pretraitement/*.R
-!/version_publique/*.py
-!/figure/*.py
+!/1_base/
+/1_base/*
+!/1_base/scripts/
+/1_base/scripts/*
+!/1_base/scripts/TP_pets_BDD.R
+!/1_base/scripts/01_stats_prenoms.py
+!/1_base/scripts/02_masquage_prenoms_version_publique.py
+
+!/3_articles/
+/3_articles/*
+!/3_articles/2026_DEMC_datapaper/
+/3_articles/2026_DEMC_datapaper/*
+!/3_articles/2026_DEMC_datapaper/scripts/
+/3_articles/2026_DEMC_datapaper/scripts/*
+!/3_articles/2026_DEMC_datapaper/scripts/05_figure_avis_par_an.py

@@ -4,13 +4,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-ICI = Path(__file__).resolve().parent
-DONNEES = ICI.parent / "donnees"  # à la racine du dépôt (non versionné, voir README)
+RACINE = Path(__file__).resolve().parents[3]
+FIGURES = Path(__file__).resolve().parents[1] / "figures"
+FIGURES.mkdir(exist_ok=True)
 
-df = pd.read_csv(DONNEES / "TP_pets_reviews_public.csv", usecols=["published"])
+df = pd.read_csv(RACINE / "1_base" / "version_publique" / "TP_pets_reviews_public.csv", usecols=["published"])
 annees = df["published"].dropna().astype(str).str[-4:].astype(int)  # 1 avis sans date exclu
 n = annees.value_counts().sort_index()
-n.rename_axis("annee").rename("nb_avis").to_csv(ICI / "figure2_avis_par_an.csv")
+n.rename_axis("annee").rename("nb_avis").to_csv(FIGURES / "figure2_avis_par_an.csv")
 
 plt.rcParams.update({"font.family": "Arial", "font.size": 10})
 BLEU, TXT, TXT2 = "#257de0", "#191919", "#666666"
@@ -32,6 +33,6 @@ ax.spines["bottom"].set_color("#bbbbbb")
 fig.text(0.01, 0.01, "* 2023 : collecte arrêtée le 22 novembre 2023.  Source : base TP_pets (N = "
          + f"{n.sum():,}".replace(",", " ") + " avis).", fontsize=7.5, color=TXT2)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
-fig.savefig(ICI / "figure2_avis_par_an.png", dpi=300)
-fig.savefig(ICI / "figure2_avis_par_an.svg")
+fig.savefig(FIGURES / "figure2_avis_par_an.png", dpi=300)
+fig.savefig(FIGURES / "figure2_avis_par_an.svg")
 print(n.to_string()); print("total", n.sum())
