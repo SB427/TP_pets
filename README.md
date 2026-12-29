@@ -60,11 +60,17 @@ python figure/05_figure_avis_par_an.py
 - R : tidyverse, scales, httr, rvest, polite, quanteda, quanteda.textstats, syuzhet, udpipe
 - Python : pandas, matplotlib
 
+## Code de collecte : à lire comme une archive
+
+La partie collecte de `TP_pets_BDD.R` a été écrite pour les pages de Trustpilot de novembre 2023. **Elle n'est plus d'actualité et n'est pas destinée à être relancée** : les balises et sélecteurs CSS qu'elle utilise dépendent de la structure du site à cette date.
+
+Elle est conservée pour documenter la démarche (liste des sites, détection du nombre de pages, extraction avis par avis, délai de cinq secondes entre les requêtes) et pour indiquer de quel élément de la page provient chaque variable.
+
 ## Notes de reproduction
 
 Le script `TP_pets_BDD.R` est publié tel qu'il a été conservé. Il documente la démarche et ne s'exécute pas d'une traite :
 
-- les sélecteurs CSS correspondent aux pages de Trustpilot au moment de la collecte et sont susceptibles d'avoir changé ;
+- la colonne `published` contient la date affichée sous le libellé « Date de l'expérience », et non la date de publication de l'avis ;
 - le filtre `filter(nb_avis>10)` porte sur la colonne renommée `TP_nb_avis` ;
 - quelques lignes d'essai (objets `hak2` et `tp_r`) ne sont pas nécessaires à la constitution de la base ;
 - la colonne `N_avis` de `TP_pets_website.csv` (classe de nombre d'avis) n'est pas créée par ce script.
