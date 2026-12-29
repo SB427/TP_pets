@@ -12,9 +12,14 @@ Les textes complets des avis ne sont pas diffusés ici ; ils sont accessibles su
 
 ## Contenu
 
-### `1_base/scripts/TP_pets_BDD.R`
+| Script | Rôle |
+|---|---|
+| `TP_pets_BDD.R` | Collecte des avis et constitution de la base complète |
+| `01_stats_prenoms.py` | Repérage des prénoms : compte, pour chaque prénom du fichier de l'INSEE, ses occurrences avec et sans majuscule dans les textes bruts |
+| `02_masquage_prenoms_version_publique.py` | Création de la version publique : remplace les prénoms par `PRENOM` dans le texte lemmatisé, retire les colonnes `title`, `content` et `text` ainsi qu'une entrée qui n'est pas un avis |
+| `05_figure_avis_par_an.py` | Figure 2 de l'article : nombre d'avis par année |
 
-Collecte des avis et constitution de la base complète, dans l'ordre :
+### Étapes de `TP_pets_BDD.R`
 
 | Étape | Résultat |
 |---|---|
@@ -26,37 +31,15 @@ Collecte des avis et constitution de la base complète, dans l'ordre :
 | Étiquetage morphosyntaxique et lemmatisation (udpipe) | `TP_pets_reviews_annotation.rds` (non diffusé) |
 | Assemblage final | `TP_pets_reviews.rds` et `TP_pets_reviews.csv` |
 
-### `1_base/scripts/01_…py` et `02_…py`
-
-Passage de la base complète à la version publique.
-
-| Script | Rôle | Résultat |
-|---|---|---|
-| `01_stats_prenoms.py` | Compte, pour chaque prénom du fichier de l'INSEE, ses occurrences avec et sans majuscule dans les textes bruts | `name_stats.csv` |
-| `02_masquage_prenoms_version_publique.py` | Remplace les prénoms par `PRENOM` dans le texte lemmatisé, retire les colonnes `title`, `content` et `text` ainsi qu'une entrée qui n'est pas un avis | `TP_pets_reviews_public.csv`, `prenoms_masques.csv` |
-
-### `3_articles/2026_DEMC_datapaper/scripts/05_figure_avis_par_an.py`
-
-Figure 2 de l'article : nombre d'avis par année, à partir de la version publique.
-
 ## Utilisation des scripts Python
 
-Les scripts attendent les données aux emplacements suivants. Ces dossiers sont exclus de git ; il faut les créer.
+Créer un dossier `donnees/` à côté des scripts et y placer :
 
-| Fichier | Emplacement | Scripts |
-|---|---|---|
-| `TP_pets_reviews.csv`, version complète, accessible sur demande | `1_base/version_complete/` | 01, 02 |
-| `prenoms-2024-nat.csv`, [fichier des prénoms de l'INSEE](https://www.insee.fr/fr/statistiques/8894961) | `1_base/donnees_brutes/` | 01, 02 |
-| `name_stats.csv`, produit par le script 01 | `1_base/donnees_intermediaires/` | 02 |
-| `TP_pets_reviews_public.csv`, à télécharger sur NAKALA ou produit par le script 02 | `1_base/version_publique/` | 05 |
+- `TP_pets_reviews.csv`, la version complète, accessible sur demande (scripts 01 et 02) ;
+- `prenoms-2024-nat.csv`, le [fichier des prénoms de l'INSEE](https://www.insee.fr/fr/statistiques/8894961) (scripts 01 et 02) ;
+- `TP_pets_reviews_public.csv`, à télécharger sur NAKALA ou produit par le script 02 (script 05).
 
-Puis lancer, depuis la racine :
-
-```
-python 1_base/scripts/01_stats_prenoms.py
-python 1_base/scripts/02_masquage_prenoms_version_publique.py
-python 3_articles/2026_DEMC_datapaper/scripts/05_figure_avis_par_an.py
-```
+Lancer ensuite les scripts dans l'ordre. Les résultats sont enregistrés dans `donnees/`.
 
 ## Logiciels
 
