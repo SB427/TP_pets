@@ -1,0 +1,22 @@
+# R / RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Données : jamais dans ce dépôt (voir NAKALA)
+*.csv
+*.rds
+*.RData
+*.Rdata
+*.xlsx
+*.udpipe
+
+# Sorties pouvant contenir des extraits d'avis
+*.html
+*_files/
+
+# Configuration et accès
+.Renviron
+.env
+proxies*
